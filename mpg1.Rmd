@@ -1,0 +1,68 @@
+---
+title: "Prediction of Exercise Manner Using Accelerometer Data"
+author: "Raksha N H"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## Executive Summary
+This analysis studies whether automatic or manual transmission cars have better fuel efficiency (MPG)
+using the mtcars dataset. We apply exploratory data analysis and regression models to quantify the MPG
+difference and assess uncertainty. This analysis investigates whether manual or automatic transmission cars
+achieve better fuel efficiency using the mtcars dataset. Exploratory analysis and regression modeling show
+that manual transmission vehicles have significantly higher miles per gallon (MPG) than automatic vehicles.
+On average, manual transmission cars achieve approximately 7.2 more MPG than automatic cars, and this
+difference is statistically significant.
+
+##Exploratory Data Analysis
+```{r}
+data(mtcars)
+aggregate(mpg ~ am, data = mtcars, mean)
+
+table(mtcars$am)
+```
+An initial comparison of MPG by transmission type showed that automatic cars have an average MPG of
+17.15, while manual cars have an average MPG of 24.39. The dataset contains 19 automatic and 13 manual
+transmission vehicles, indicating a clear difference in fuel efficiency between the two groups.
+
+
+## Regression Analysis
+Fit linear regression model
+```{r}
+fit1 <- lm(mpg ~ am, data = mtcars)
+summary(fit1)
+```
+A linear regression model was fit with MPG as the outcome and transmission type as the predictor. Auto
+matic transmission was treated as the reference category. The estimated coefficient for manual transmission
+was 7.245, indicating that manual cars achieve on average 7.245 more MPG than automatic cars.
+
+## Statistical Inference
+The effect of transmission type on MPG was statistically significant (p = 0.000285). A 95% confidence
+interval for the MPG difference between manual and automatic transmissions ranges from 3.64 to 10.85
+MPG. This interval does not include zero, providing strong evidence that manual transmissions are more
+fuel efficient.
+
+## Model Diagnostics
+Diagnostic plots of residuals versus fitted values and Q-Q plots were examined. The residuals showed no
+strong patterns and were approximately normally distributed. These diagnostics suggest that the assump
+tions of linear regression are reasonably satisfied. Residual diagnostic plots were examined to assess model
+assumptions. The Residuals vs Fitted plot shows no clear pattern, suggesting linearity and constant vari
+ance. The Normal Q-Q plot indicates that residuals are approximately normally distributed. No influential
+outliers were observed. Overall, the linear model assumptions appear reasonable
+
+## Conclusion
+Manual transmission vehicles are associated with significantly higher fuel efficiency compared to automatic
+transmission vehicles. On average, manual cars achieve approximately 7 more MPG, with high statistical
+confidence.
+
+## Appendix
+
+Diagnostic plots
+```{r}
+par(mfrow = c(2, 2))
+plot(fit1)
+```
